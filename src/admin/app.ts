@@ -134,6 +134,19 @@ function renderLogin(note?: string) {
 
 let recovering = location.hash.includes('type=recovery');
 
+// A reset link that has expired or was already used comes back as
+// #error=access_denied&error_code=otp_expired&error_description=...
+// Show why on the sign-in screen instead of a silent login form.
+const linkError = (() => {
+  const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (!p.get('error') && !p.get('error_code')) return '';
+  history.replaceState(null, '', location.pathname + location.search);
+  const code = p.get('error_code') ?? '';
+  if (code === 'otp_expired')
+    return 'That reset link has expired or was already used. Enter your email and choose "Forgot password?" to get a new one, then open only the newest email.';
+  return `The email link did not work: ${(p.get('error_description') ?? code).replace(/\+/g, ' ')}`;
+})();
+
 function renderSetPassword() {
   recovering = true;
   const pw = h('input', { id: 'newpw', type: 'password', autocomplete: 'new-password', minlength: 10, required: true });
@@ -1103,7 +1116,7 @@ async function route() {
   const run = ++routing;
   const { data } = await sb.auth.getSession();
   const session = data.session;
-  if (!session) return renderLogin();
+  if (!session) return renderLogin(linkError || undefined);
 
   // Two-step sign-in: if this account has an authenticator, ask for its code first.
   try {
