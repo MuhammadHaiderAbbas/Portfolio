@@ -1877,3 +1877,32 @@ code.token {
   background: #fff;
   padding: 8px;
 }
+
+/* Admin hub (/hub/): the list of sites to open */
+.hub-sites {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.hub-site {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.hub-site:hover,
+.hub-site:focus-visible {
+  border-color: var(--accent, currentColor);
+}
+.hub-actions {
+  margin-top: 1.25rem;
+}

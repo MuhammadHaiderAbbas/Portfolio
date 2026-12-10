@@ -1,0 +1,35 @@
+---
+// Admin hub: one sign-in page for the admin of every site that shares this
+// Supabase project (this portfolio, the affiliate site, and more later).
+// The sites stay separate; the hub only signs you in and opens them.
+import '../../styles/global.css';
+import { supabaseConfig } from '../../lib/content';
+import { url } from '../../lib/paths';
+import { fontFaceCss } from '../../lib/fonts';
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin sign-in</title>
+    <link rel="icon" href={url('/favicon.png')} type="image/png" />
+    <style set:html={fontFaceCss()} />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app" data-url={supabaseConfig.url} data-key={supabaseConfig.key}>
+      <p style="padding:2rem">Loading…</p>
+    </div>
+    <script>
+      import '../../hub/hub.ts';
+    </script>
+  </body>
+</html>

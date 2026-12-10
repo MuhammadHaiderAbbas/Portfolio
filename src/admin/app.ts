@@ -102,6 +102,7 @@ function renderLogin(note?: string) {
     },
     h('h1', {}, 'Site admin'),
     h('p', { class: 'muted' }, 'Sign in to edit your portfolio.'),
+    h('p', { class: 'muted' }, 'Managing another site? ', h('a', { href: site('/hub/') }, 'Use the admin hub'), '.'),
     h('div', { class: 'field' }, h('label', { for: 'email' }, 'Email'), email),
     h('div', { class: 'field' }, h('label', { for: 'password' }, 'Password'), password),
     submit,
@@ -336,7 +337,9 @@ function shell(active: string, main: HTMLElement, session: Session) {
     sections.map((s) => link(`#/${s.key}`, s.label, s.key)),
     link('#/text', 'Site text & settings', 'text'),
     h('span', { class: 'side-label' }, 'Account'),
-    link('#/security', 'Security', 'security')
+    link('#/security', 'Security', 'security'),
+    // The admin hub: one sign-in that opens every site's admin.
+    h('a', { href: site('/hub/') }, 'All my sites')
   );
   app.replaceChildren(
     h(
